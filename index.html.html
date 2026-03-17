@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bayside Family Holistic Health</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --terra-deep:  #7d3a24;
+  --terra:       #c05a35;
+  --terra-mid:   #d4795a;
+  --terra-light: #e8b49e;
+  --terra-pale:  #f5e4db;
+  --terra-wash:  #faf2ed;
+  --green-deep:  #1e3d2a;
+  --green:       #3a6647;
+  --green-mid:   #5a8a68;
+  --green-light: #9bbfa8;
+  --green-pale:  #ddeee3;
+  --green-wash:  #f0f7f2;
+  --warm-white:  #fdf9f6;
+  --cream:       #f7f0e8;
+  --bark:        #2c1f14;
+  --text:        #4a3728;
+  --muted:       #8a7060;
+  --ff-display: 'Cormorant Garamond', serif;
+  --ff-body: 'DM Sans', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--ff-body); background: var(--warm-white); color: var(--text); font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+
+/* UTILITIES */
+.section-label { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terra); display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.section-label::before { content: ''; display: block; width: 28px; height: 1px; background: var(--terra); }
+.section-heading { font-family: var(--ff-display); font-size: clamp(36px, 5vw, 56px); font-weight: 300; line-height: 1.15; color: var(--bark); }
+.section-heading em { font-style: italic; color: var(--green); }
+.divider { width: 48px; height: 2px; background: linear-gradient(90deg, var(--terra), var(--terra-light)); margin: 28px 0; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; display: flex; justify-content: space-between; align-items: center; padding: 22px 56px; background: rgba(253,249,246,0.94); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(192,90,53,0.12); }
+.nav-logo { font-family: var(--ff-display); font-size: 20px; font-weight: 500; color: var(--bark); text-decoration: none; }
+.nav-logo span { color: var(--terra); }
+.nav-links { display: flex; align-items: center; gap: 40px; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--text); font-size: 12.5px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--terra); }
+.nav-cta { background: var(--terra) !important; color: #fff !important; padding: 10px 24px; border-radius: 2px; transition: background 0.2s !important; }
+.nav-cta:hover { background: var(--terra-deep) !important; }
+
+/* HERO */
+.hero { min-height: 100vh; display: grid; grid-template-columns: 55% 45%; padding-top: 80px; }
+.hero-left { display: flex; flex-direction: column; justify-content: center; padding: 80px 56px; }
+.hero-tag { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terra); display: flex; align-items: center; gap: 14px; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
+.hero-tag::before { content: ''; width: 28px; height: 1px; background: var(--terra); }
+.hero h1 { font-family: var(--ff-display); font-size: clamp(46px, 6.5vw, 84px); font-weight: 300; line-height: 1.08; color: var(--bark); margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s 0.4s forwards; }
+.hero h1 em { font-style: italic; color: var(--terra); }
+.hero h1 strong { font-weight: 300; color: var(--green); }
+.hero-sub { font-size: 16px; color: var(--muted); line-height: 1.8; max-width: 460px; margin-bottom: 48px; opacity: 0; animation: fadeUp 0.8s 0.6s forwards; }
+.hero-actions { display: flex; gap: 20px; align-items: center; opacity: 0; animation: fadeUp 0.8s 0.8s forwards; }
+.btn-primary { display: inline-block; background: var(--terra); color: #fff; text-decoration: none; padding: 15px 36px; border-radius: 2px; font-size: 12.5px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.2s, transform 0.15s; }
+.btn-primary:hover { background: var(--terra-deep); transform: translateY(-2px); }
+.btn-ghost { display: inline-flex; align-items: center; gap: 8px; color: var(--green); text-decoration: none; font-size: 13px; transition: gap 0.2s; }
+.btn-ghost::after { content: '→'; font-size: 15px; }
+.btn-ghost:hover { gap: 14px; }
+.hero-right { position: relative; background: var(--terra-wash); overflow: hidden; }
+.hero-botanical { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 88%; height: 88%; opacity: 0.13; }
+.hero-pill { position: absolute; top: 48px; right: 40px; background: var(--green-pale); border: 1px solid var(--green-light); border-radius: 40px; padding: 10px 20px; font-size: 12px; color: var(--green-deep); letter-spacing: 0.06em; z-index: 2; }
+.hero-right-inner { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 56px; }
+.hero-card { background: #fff; border: 1px solid var(--terra-pale); border-radius: 4px; padding: 28px 32px; max-width: 290px; position: relative; z-index: 2; box-shadow: 0 4px 24px rgba(124,58,36,0.08); animation: floatCard 5s ease-in-out infinite; }
+@keyframes floatCard { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.hero-card-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terra); margin-bottom: 12px; }
+.hero-card-title { font-family: var(--ff-display); font-size: 26px; font-weight: 300; color: var(--bark); line-height: 1.2; }
+.hero-card-title span { display: block; color: var(--green); font-style: italic; }
+.hero-card-line { width: 100%; height: 1px; background: var(--terra-pale); margin: 16px 0; }
+.hero-card-services { list-style: none; font-size: 12.5px; color: var(--muted); line-height: 2.1; }
+.hero-card-services li::before { content: '— '; color: var(--terra-light); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* PILLARS */
+.pillars { background: var(--green-deep); padding: 0 56px; display: grid; grid-template-columns: repeat(3, 1fr); }
+.pillar { padding: 52px 40px; border-right: 1px solid rgba(255,255,255,0.08); transition: background 0.3s; }
+.pillar:last-child { border-right: none; }
+.pillar:hover { background: rgba(255,255,255,0.04); }
+.pillar-icon { width: 44px; height: 44px; margin-bottom: 20px; opacity: 0.85; }
+.pillar-title { font-family: var(--ff-display); font-size: 22px; font-weight: 400; color: #fff; margin-bottom: 10px; }
+.pillar-text { font-size: 13.5px; color: rgba(255,255,255,0.55); line-height: 1.8; }
+
+/* ABOUT */
+.about { padding: 120px 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1300px; margin: 0 auto; }
+.about-image-wrap { position: relative; padding-bottom: 28px; padding-right: 28px; }
+.about-image-block { width: 100%; aspect-ratio: 4/5; background: var(--terra-pale); border-radius: 4px; overflow: hidden; }
+.about-image-overlay { position: absolute; bottom: 0; right: 0; background: var(--green); color: #fff; padding: 28px 32px; border-radius: 4px; max-width: 190px; }
+.about-overlay-num { font-family: var(--ff-display); font-size: 52px; font-weight: 300; line-height: 1; }
+.about-overlay-text { font-size: 12px; opacity: 0.8; line-height: 1.5; margin-top: 6px; }
+.about-body { font-size: 15.5px; color: var(--text); line-height: 1.9; margin-bottom: 18px; }
+.about-quals { margin-top: 32px; display: flex; flex-direction: column; gap: 10px; }
+.about-qual { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--text); }
+.about-qual::before { content: ''; width: 8px; height: 8px; background: var(--terra); border-radius: 50%; flex-shrink: 0; }
+
+/* SERVICES */
+.services { background: var(--cream); padding: 120px 56px; }
+.services-header { text-align: center; max-width: 600px; margin: 0 auto 72px; }
+.services-header .section-label { justify-content: center; }
+.services-header .section-label::before { display: none; }
+.services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; max-width: 1300px; margin: 0 auto; }
+.service-card.family { background: linear-gradient(145deg, #fdf6ee, #fff8f0); border: 1.5px solid var(--terra-light); }
+.service-card.family .service-num { color: var(--terra-light); }
+.service-card.family:hover .service-num { color: var(--terra); }
+.family-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--terra); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 12px; border-radius: 20px; margin-bottom: 16px; }
+.family-discount { font-family: var(--ff-display); font-size: 15px; color: var(--terra); font-weight: 500; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--terra-pale); }
+.service-card { background: #fff; padding: 52px 40px; position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; cursor: default; }
+.service-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--terra), var(--terra-light)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+.service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(124,58,36,0.1); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-num { font-family: var(--ff-display); font-size: 64px; font-weight: 300; color: var(--terra-pale); line-height: 1; margin-bottom: 24px; transition: color 0.3s; }
+.service-card:hover .service-num { color: var(--terra-light); }
+.service-icon { width: 48px; height: 48px; margin-bottom: 20px; }
+.service-title { font-family: var(--ff-display); font-size: 28px; font-weight: 400; color: var(--bark); margin-bottom: 14px; }
+.service-text { font-size: 14px; color: var(--muted); line-height: 1.85; margin-bottom: 28px; }
+.service-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { font-size: 11px; letter-spacing: 0.08em; padding: 5px 12px; border-radius: 20px; background: var(--green-pale); color: var(--green); border: 1px solid var(--green-light); }
+.tag.terra { background: var(--terra-pale); color: var(--terra-deep); border-color: var(--terra-light); }
+
+/* TESTIMONIALS */
+.testimonials { padding: 120px 56px; background: var(--warm-white); max-width: 1300px; margin: 0 auto; }
+.testimonials-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.testimonial-card { background: var(--cream); border: 1px solid var(--terra-pale); border-radius: 4px; padding: 40px 36px; position: relative; }
+.testimonial-card::before { content: '\201C'; font-family: var(--ff-display); font-size: 96px; color: var(--terra-pale); position: absolute; top: 16px; left: 28px; line-height: 1; font-style: italic; }
+.testimonial-stars { display: flex; gap: 4px; margin-bottom: 20px; }
+.star { width: 14px; height: 14px; fill: var(--terra); }
+.testimonial-text { font-family: var(--ff-display); font-size: 17px; font-weight: 300; font-style: italic; color: var(--text); line-height: 1.75; margin-bottom: 28px; position: relative; z-index: 1; }
+.testimonial-author { display: flex; align-items: center; gap: 14px; }
+.author-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; color: #fff; }
+.author-avatar.terra { background: var(--terra); }
+.author-avatar.green { background: var(--green); }
+.author-avatar.mid   { background: var(--terra-mid); }
+.author-name { font-size: 14px; font-weight: 500; color: var(--bark); }
+.author-detail { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* CONTACT */
+.contact { background: var(--terra-wash); padding: 120px 56px; }
+.contact-inner { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: start; }
+.contact-intro { font-size: 15.5px; color: var(--text); line-height: 1.9; margin-bottom: 48px; max-width: 420px; }
+.contact-details { display: flex; flex-direction: column; gap: 20px; }
+.contact-detail { display: flex; gap: 16px; align-items: flex-start; }
+.contact-detail-icon { width: 40px; height: 40px; background: var(--terra-pale); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.contact-detail-icon svg { width: 18px; height: 18px; stroke: var(--terra); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.contact-detail-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terra); margin-bottom: 4px; }
+.contact-detail-text { font-size: 14px; color: var(--text); line-height: 1.6; }
+.contact-form { display: flex; flex-direction: column; gap: 20px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.form-group input, .form-group select, .form-group textarea { background: #fff; border: 1px solid var(--terra-pale); border-radius: 2px; padding: 13px 16px; font-family: var(--ff-body); font-size: 14px; color: var(--bark); font-weight: 300; outline: none; transition: border-color 0.2s; width: 100%; appearance: none; -webkit-appearance: none; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--terra); }
+.form-group textarea { resize: vertical; min-height: 130px; }
+.form-submit { background: var(--terra); color: #fff; border: none; padding: 16px 40px; border-radius: 2px; font-family: var(--ff-body); font-size: 12.5px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; align-self: flex-start; transition: background 0.2s, transform 0.15s; }
+.form-submit:hover { background: var(--terra-deep); transform: translateY(-2px); }
+
+/* FOOTER */
+footer { background: var(--bark); padding: 64px 56px 40px; }
+.footer-inner { max-width: 1300px; margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 64px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 32px; }
+.footer-brand-name { font-family: var(--ff-display); font-size: 24px; font-weight: 400; color: #fff; margin-bottom: 16px; }
+.footer-brand-name span { color: var(--terra-light); }
+.footer-brand-text { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.8; max-width: 300px; }
+.footer-col-title { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra-light); margin-bottom: 20px; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { text-decoration: none; color: rgba(255,255,255,0.5); font-size: 13px; transition: color 0.2s; }
+.footer-links a:hover { color: #fff; }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: rgba(255,255,255,0.3); }
+.footer-bottom a { color: rgba(255,255,255,0.45); text-decoration: none; }
+
+/* REVEAL ANIMATION */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.75s, transform 0.75s; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 18px 24px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 60px 24px; }
+  .hero-right { min-height: 360px; }
+  .pillars { grid-template-columns: 1fr; padding: 0 24px; }
+  .pillar { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .about { grid-template-columns: 1fr; padding: 80px 24px; gap: 56px; }
+  .services { padding: 80px 24px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .testimonials { padding: 80px 24px; }
+  .testimonials-header { flex-direction: column; gap: 24px; align-items: flex-start; }
+  .testimonials-grid { grid-template-columns: 1fr; gap: 20px; }
+  .contact { padding: 80px 24px; }
+  .contact-inner { grid-template-columns: 1fr; gap: 56px; }
+  .form-row { grid-template-columns: 1fr; }
+  footer { padding: 48px 24px 32px; }
+  .footer-top { grid-template-columns: 1fr; gap: 40px; }
+  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+}
+
+/* FAQ */
+.faq { background: var(--green-wash); padding: 120px 56px; }
+.faq-inner { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.6fr; gap: 96px; align-items: start; }
+.faq-intro { position: sticky; top: 100px; }
+.faq-intro .section-label { margin-bottom: 20px; }
+.faq-intro .section-heading { margin-bottom: 24px; }
+.faq-intro-text { font-size: 15px; color: var(--muted); line-height: 1.9; }
+.faq-list { display: flex; flex-direction: column; gap: 0; }
+.faq-item { border-bottom: 1px solid var(--green-light); overflow: hidden; }
+.faq-item:first-child { border-top: 1px solid var(--green-light); }
+.faq-question { width: 100%; background: none; border: none; text-align: left; padding: 28px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; font-family: var(--ff-display); font-size: 19px; font-weight: 400; color: var(--bark); line-height: 1.3; transition: color 0.2s; }
+.faq-question:hover { color: var(--terra); }
+.faq-question.open { color: var(--terra-deep); }
+.faq-icon { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--green-light); display: flex; align-items: center; justify-content: center; transition: background 0.3s, border-color 0.3s, transform 0.35s; }
+.faq-question.open .faq-icon { background: var(--terra); border-color: var(--terra); transform: rotate(45deg); }
+.faq-icon svg { width: 12px; height: 12px; stroke: var(--green); transition: stroke 0.3s; }
+.faq-question.open .faq-icon svg { stroke: #fff; }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.45s ease, padding 0.3s ease; padding: 0; }
+.faq-answer.open { max-height: 400px; padding-bottom: 28px; }
+.faq-answer p { font-size: 14.5px; color: var(--muted); line-height: 1.9; margin: 0; }
+@media (max-width: 768px) {
+  .faq { padding: 80px 24px; }
+  .faq-inner { grid-template-columns: 1fr; gap: 48px; }
+  .faq-intro { position: static; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Bayside <span>Family</span> Holistic Health</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Online Worldwide · Holistic Family Care</div>
+    <h1>Healing that <em>honours</em><br>your whole <strong>self</strong></h1>
+    <p class="hero-sub">Naturopathy, homeopathy and breathwork — gently woven together to support your family's health from the inside out. Available online, wherever you are.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book a Consultation</a>
+      <a href="#services" class="btn-ghost">Explore Services</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <svg class="hero-botanical" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M200 480 Q200 300 200 80" stroke="#3a6647" stroke-width="2.5"/>
+      <path d="M200 360 Q140 300 70 318" stroke="#3a6647" stroke-width="2"/>
+      <path d="M200 300 Q262 242 330 262" stroke="#3a6647" stroke-width="2"/>
+      <path d="M200 230 Q145 175 82 195" stroke="#3a6647" stroke-width="2"/>
+      <path d="M200 170 Q258 122 308 142" stroke="#3a6647" stroke-width="2"/>
+      <ellipse cx="100" cy="306" rx="58" ry="28" transform="rotate(-22 100 306)" fill="#3a6647"/>
+      <ellipse cx="306" cy="250" rx="58" ry="28" transform="rotate(22 306 250)" fill="#c05a35"/>
+      <ellipse cx="114" cy="182" rx="50" ry="24" transform="rotate(-16 114 182)" fill="#3a6647"/>
+      <ellipse cx="290" cy="130" rx="50" ry="24" transform="rotate(16 290 130)" fill="#c05a35"/>
+      <circle cx="200" cy="72" r="22" fill="#c05a35"/>
+      <circle cx="200" cy="52" r="14" fill="#d4795a"/>
+      <circle cx="182" cy="62" r="14" fill="#d4795a"/>
+      <circle cx="218" cy="62" r="14" fill="#d4795a"/>
+      <circle cx="200" cy="72" r="9" fill="#7d3a24"/>
+      <circle cx="52" cy="316" r="9" fill="#c05a35"/>
+      <circle cx="332" cy="260" r="9" fill="#3a6647"/>
+      <path d="M200 480 Q172 492 150 484" stroke="#3a6647" stroke-width="1.5"/>
+      <path d="M200 480 Q228 494 250 485" stroke="#3a6647" stroke-width="1.5"/>
+    </svg>
+    <div class="hero-pill">✦ Holistic &amp; Natural</div>
+    <div class="hero-right-inner">
+      <div class="hero-card">
+        <div class="hero-card-label">Specialist in</div>
+        <div class="hero-card-title">Family Wellness<span>Naturally rooted</span></div>
+        <div class="hero-card-line"></div>
+        <ul class="hero-card-services">
+          <li>Naturopathy</li>
+          <li>Homeopathy</li>
+          <li>Breathwork</li>
+          <li>Children &amp; Family Care</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<div class="pillars">
+  <div class="pillar reveal">
+    <svg class="pillar-icon" viewBox="0 0 48 48" fill="none" stroke="#9bbfa8" stroke-width="1.5" stroke-linecap="round">
+      <path d="M24 4 C14 4 6 13 6 24s8 20 18 20c8 0 15-5 18-12"/>
+      <path d="M28 10 C22 20 20 30 25 38"/>
+      <path d="M18 14 C22 24 22 32 18 40"/>
+      <circle cx="38" cy="10" r="4" stroke="#e8b49e"/>
+    </svg>
+    <div class="pillar-title">Naturopathy</div>
+    <p class="pillar-text">Addressing root causes through nutrition, herbal medicine and lifestyle — restoring your body's natural balance and vitality.</p>
+  </div>
+  <div class="pillar reveal">
+    <svg class="pillar-icon" viewBox="0 0 48 48" fill="none" stroke="#e8b49e" stroke-width="1.5" stroke-linecap="round">
+      <circle cx="24" cy="24" r="18"/>
+      <circle cx="24" cy="24" r="10"/>
+      <circle cx="24" cy="24" r="3" fill="#e8b49e"/>
+      <path d="M24 6v4M24 38v4M6 24h4M38 24h4"/>
+    </svg>
+    <div class="pillar-title">Homeopathy</div>
+    <p class="pillar-text">Highly individualised remedies that gently stimulate your body's innate healing intelligence — safe for all ages.</p>
+  </div>
+  <div class="pillar reveal">
+    <svg class="pillar-icon" viewBox="0 0 48 48" fill="none" stroke="#9bbfa8" stroke-width="1.5" stroke-linecap="round">
+      <path d="M8 30 Q16 16 24 24 Q32 32 40 18"/>
+      <path d="M8 36 Q16 22 24 30 Q32 38 40 24"/>
+      <circle cx="24" cy="13" r="5" stroke="#e8b49e"/>
+    </svg>
+    <div class="pillar-title">Breathwork</div>
+    <p class="pillar-text">Guided breath practices to calm the nervous system, release stored stress and unlock deep healing potential.</p>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-image-wrap reveal">
+    <div class="about-image-block">
+      <svg viewBox="0 0 300 375" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+        <rect width="300" height="375" fill="#f5e4db"/>
+        <path d="M150 355 Q150 200 150 55" stroke="#3a6647" stroke-width="3"/>
+        <path d="M150 270 Q96 218 42 236" stroke="#3a6647" stroke-width="2"/>
+        <path d="M150 210 Q204 158 258 176" stroke="#3a6647" stroke-width="2"/>
+        <path d="M150 155 Q100 108 58 124" stroke="#3a6647" stroke-width="2"/>
+        <ellipse cx="62" cy="224" rx="58" ry="28" transform="rotate(-22 62 224)" fill="#5a8a68" opacity="0.75"/>
+        <ellipse cx="240" cy="164" rx="58" ry="28" transform="rotate(22 240 164)" fill="#c05a35" opacity="0.65"/>
+        <ellipse cx="74" cy="112" rx="50" ry="24" transform="rotate(-16 74 112)" fill="#5a8a68" opacity="0.7"/>
+        <circle cx="150" cy="46" r="24" fill="#c05a35" opacity="0.85"/>
+        <circle cx="150" cy="26" r="15" fill="#d4795a" opacity="0.75"/>
+        <circle cx="132" cy="37" r="15" fill="#d4795a" opacity="0.75"/>
+        <circle cx="168" cy="37" r="15" fill="#d4795a" opacity="0.75"/>
+        <circle cx="150" cy="46" r="10" fill="#7d3a24" opacity="0.85"/>
+        <circle cx="86" cy="168" r="5" fill="#c05a35" opacity="0.5"/>
+        <circle cx="218" cy="134" r="5" fill="#3a6647" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="about-image-overlay">
+      <div class="about-overlay-num">15+</div>
+      <div class="about-overlay-text">Years supporting family wellbeing online</div>
+    </div>
+  </div>
+
+  <div class="about-content reveal">
+    <div class="section-label">About Your Practitioner</div>
+    <h2 class="section-heading">A <em>whole-person</em> approach to family health</h2>
+    <div class="divider"></div>
+    <p class="about-body">At Bayside Family Holistic Health, I believe that true wellness reaches beyond the absence of symptoms. Every person — every family — carries a unique story, and genuine healing begins with being truly heard.</p>
+    <p class="about-body">Drawing on over 15 years of clinical experience, I blend the time-honoured wisdom of naturopathy and homeopathy with the transformative power of conscious breathwork — creating a deeply personalised path to vitality for you and your family.</p>
+    <p class="about-body">Offering online consultations, I work with children, adults and families navigating everything from chronic health challenges to everyday stress and burnout — from the comfort of your own home.</p>
+    <div class="about-quals">
+      <div class="about-qual">Bachelor of Health Science (Naturopathy)</div>
+      <div class="about-qual">Adv. Prac. Homeopathy</div>
+      <div class="about-qual">Certified Breathwork Facilitator</div>
+      <div class="about-qual">Member, Australian Natural Therapists Association</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <div class="section-label">What I Offer</div>
+    <h2 class="section-heading">Treatments &amp; <em>Services</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#3a6647" stroke-width="1.5" stroke-linecap="round">
+        <path d="M24 4 C14 4 6 13 6 24s8 20 18 20c2 0 4-0.3 6-0.8"/>
+        <path d="M30 8 C36 14 38 22 36 30"/>
+        <path d="M18 10 C22 18 24 28 20 36"/>
+        <circle cx="37" cy="11" r="5" stroke="#c05a35"/>
+      </svg>
+      <div class="service-title">Naturopathy</div>
+      <p class="service-text">Comprehensive health assessments, nutritional guidance, herbal medicine and lifestyle support. We look at the whole picture — diet, sleep, stress, environment — to find sustainable, lasting solutions.</p>
+      <div class="service-tags">
+        <span class="tag">Initial Consult 90 min</span>
+        <span class="tag">Follow-up 45 min</span>
+        <span class="tag terra">Children Welcome</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#c05a35" stroke-width="1.5" stroke-linecap="round">
+        <circle cx="24" cy="24" r="18"/>
+        <circle cx="24" cy="24" r="10"/>
+        <circle cx="24" cy="24" r="4" fill="#c05a35"/>
+        <path d="M24 6v4M24 38v4M6 24h4M38 24h4"/>
+        <path d="M11 11l3 3M34 11l-3 3M11 37l3-3M34 37l-3-3"/>
+      </svg>
+      <div class="service-title">Homeopathy</div>
+      <p class="service-text">Deeply individualised remedies chosen for you — not just your diagnosis — to stimulate the body's self-healing capacity. Safe and gentle for all ages, from newborns to seniors.</p>
+      <div class="service-tags">
+        <span class="tag terra">All Ages</span>
+        <span class="tag">Acute &amp; Chronic</span>
+        <span class="tag">Individualised</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#3a6647" stroke-width="1.5" stroke-linecap="round">
+        <path d="M8 28 Q16 14 24 22 Q32 30 40 16"/>
+        <path d="M8 34 Q16 20 24 28 Q32 36 40 22"/>
+        <circle cx="24" cy="12" r="6" stroke="#c05a35"/>
+        <path d="M21 12 Q24 9 27 12"/>
+      </svg>
+      <div class="service-title">Breathwork</div>
+      <p class="service-text">One-on-one breathwork sessions to regulate the nervous system, release stored stress and trauma, and reconnect with your body's innate sense of calm and vitality.</p>
+      <div class="service-tags">
+        <span class="tag">1-on-1 Sessions</span>
+        <span class="tag terra">Stress &amp; Anxiety</span>
+      </div>
+    </div>
+    <div class="service-card family reveal">
+      <div class="service-num">04</div>
+      <div class="family-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Family Package
+      </div>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#c05a35" stroke-width="1.5" stroke-linecap="round">
+        <circle cx="14" cy="13" r="5"/><circle cx="34" cy="13" r="5"/>
+        <circle cx="24" cy="30" r="5"/>
+        <path d="M4 38c0-5 4-9 10-9h0M44 38c0-5-4-9-10-9h0M16 44c0-4 3.6-6 8-6s8 2 8 6"/>
+      </svg>
+      <div class="service-title">Family Package</div>
+      <p class="service-text">Holistic healthcare for the whole family, together. Our family package is designed for 1–2 adults and their children (up to 15 years of age) — combining naturopathy, homeopathy and breathwork consultations tailored to each family member's unique needs.</p>
+      <div class="service-tags">
+        <span class="tag">1–2 Adults + Children</span>
+        <span class="tag terra">All Ages Welcome</span>
+      </div>
+      <div class="family-discount">&#10022; 20% off full-priced consultations</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-header reveal">
+    <div>
+      <div class="section-label">Client Stories</div>
+      <h2 class="section-heading">Healing <em>journeys</em></h2>
+    </div>
+    <a href="#contact" class="btn-primary">Begin Your Journey</a>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="testimonial-stars">
+        <svg class="star" viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16 3.8 20.3l2.4-7.4L0 8.4h7.6z"/></svg>
+        <svg class="star" viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16 3.8 20.3l2.4-7.4L0 8.4h7.6z"/></svg>
+        <svg class="star" viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16 3.8 20.3l2.4-7.4L0 8.4h7.6z"/></svg>
+        <svg class="star" viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16 3.8 20.3l2.4-7.4L0 8.4h7.6z"/></svg>
+        <svg class="star" viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16 3.8 20.3l2.4-7.4L0 8.4h7.6z"/></svg>
+      </div>
+      <p class="testimonial-text">After years of searching for answers, I finally feel understood. The combination of naturopathy and homeopathy has transformed how I feel every single day.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar terra">SA</div>
+        <div>
+          <div class="author-name">Sarah A.</div>
+          <div class="author-detail">Naturopathy client · Online</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="testimonial-stars">
+        <svg class="star" viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16 3.8 20.3l2.4-7.4L0 8.4h7.6z"/></svg>
+        <svg class="star" viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16 3.8 20.3l2.4-7.4L0 8.4h7.6z"/></svg>
+        <svg class="star" viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16 3.8 20.3l2.4-7.4L0 8.4h7.6z"/></svg>
+        <svg class="star" viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16 3.8 20.3l2.4-7.4L0 8.4h7.6z"/></svg>
+        <svg class="star" viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16 3.8 20.3l2.4-7.4L0 8.4h7.6z"/></svg>
+      </div>
+      <p class="testimonial-text">I brought my two children in for homeopathic support. The care, patience and knowledge shown was remarkable. We won't go anywhere else for holistic care.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar green">JM</div>
+        <div>
+          <div class="author-name">James M.</div>
+          <div class="author-detail">Homeopathy client · Online</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="testimonial-stars">
+        <svg class="star" viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16 3.8 20.3l2.4-7.4L0 8.4h7.6z"/></svg>
+        <svg class="star" viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16 3.8 20.3l2.4-7.4L0 8.4h7.6z"/></svg>
+        <svg class="star" viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16 3.8 20.3l2.4-7.4L0 8.4h7.6z"/></svg>
+        <svg class="star" viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16 3.8 20.3l2.4-7.4L0 8.4h7.6z"/></svg>
+        <svg class="star" viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16 3.8 20.3l2.4-7.4L0 8.4h7.6z"/></svg>
+      </div>
+      <p class="testimonial-text">The breathwork sessions have been life-changing. I had no idea how much tension I was holding. I now have real tools to manage my anxiety naturally.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar mid">LC</div>
+        <div>
+          <div class="author-name">Lisa C.</div>
+          <div class="author-detail">Breathwork client · Hampton</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="faq-intro reveal">
+      <div class="section-label">Questions & Answers</div>
+      <h2 class="section-heading">Frequently Asked <em>Questions</em></h2>
+      <p class="faq-intro-text">Not sure where to start? Here are answers to the questions I hear most often. Feel free to reach out if there's anything else on your mind.</p>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          How do online consultations work?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>All consultations are held via video call, so you can access support from anywhere in the world. Once you book, you'll receive a link to join the session at your scheduled time. All you need is a device with a camera and a quiet, comfortable space.</p></div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          What happens in an initial consultation?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>Your first consultation is a thorough exploration of your health history, current concerns, lifestyle, diet and wellbeing goals. It's a chance for me to understand you as a whole person — not just your symptoms — so I can create a personalised treatment plan that truly fits your life.</p></div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          Is homeopathy safe for babies and young children?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>Yes. Homeopathic remedies are gentle, non-toxic and safe for all ages — including newborns. They can be used alongside conventional medications without interaction. Many parents find homeopathy particularly valuable for supporting children through common health challenges in a gentle, natural way.</p></div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          What does the Family Package include?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>The Family Package is designed for 1–2 adults and their children up to 15 years of age. Each family member receives their own personalised consultation — covering naturopathy, homeopathy and breathwork as appropriate — at 20% off full-priced individual consultation rates. It's a wonderful way to support the whole family's health together.</p></div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          How many sessions will I need?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>This varies depending on your health goals and history. Some people experience significant improvement after just a few sessions, while chronic or complex conditions may benefit from ongoing support over several months. I always discuss a recommended care plan at the end of your initial consultation so you have a clear picture of what to expect.</p></div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          Can I use these services alongside my GP or specialist?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>Absolutely. Naturopathy, homeopathy and breathwork work beautifully alongside conventional medical care. I always encourage open communication with your other healthcare providers and will never advise you to discontinue prescribed treatments. My role is to complement and support your overall health picture.</p></div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          Do you offer Medicare rebates or private health cover?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>Medicare does not currently cover naturopathy or homeopathy. However, many private health funds do offer rebates for naturopathic consultations — it's worth checking with your insurer. I'm happy to provide receipts and any documentation your fund requires.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-heading">Begin your <em>healing</em> journey</h2>
+      <div class="divider"></div>
+      <p class="contact-intro">All consultations are held online, so you can access caring, holistic support from the comfort of your own home — wherever you are in the world. I'd love to hear from you.</p>
+      <div class="contact-details">
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">Consultations</div>
+            <div class="contact-detail-text">Online via video call<br>Available Worldwide</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">Phone</div>
+            <div class="contact-detail-text">0431 200 610</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-text">hello@baysideholistichealth.com.au</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">Hours</div>
+            <div class="contact-detail-text">Mon–Fri: 9am – 6pm<br>Sat: 9am – 1pm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" placeholder="Your first name">
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" placeholder="Your last name">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="0400 000 000">
+      </div>
+      <div class="form-group">
+        <label for="service">Service of Interest</label>
+        <select id="service">
+          <option value="" disabled selected>Select a service...</option>
+          <option>Naturopathy</option>
+          <option>Homeopathy</option>
+          <option>Breathwork</option>
+          <option>Family Package</option>
+          <option>Combined / Not Sure</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Tell me a little about what brings you here</label>
+        <textarea id="message" placeholder="Your message..."></textarea>
+      </div>
+      <button class="form-submit" type="button" onclick="handleSubmit()">Send Enquiry</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Bayside <span>Family</span> Holistic Health</div>
+        <p class="footer-brand-text">Providing compassionate, evidence-informed holistic healthcare to families worldwide via online consultations since 2010.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#services">Naturopathy</a></li>
+          <li><a href="#services">Homeopathy</a></li>
+          <li><a href="#services">Breathwork</a></li>
+          <li><a href="#services">Family Packages</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Practice</div>
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#testimonials">Client Stories</a></li>
+          <li><a href="#contact">Book Online</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Bayside Family Holistic Health · Online Consultations Worldwide</span>
+      <span><a href="#">Privacy Policy</a> · <a href="#">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+document.querySelectorAll('.services-grid .reveal, .testimonials-grid .reveal, .pillars .reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.13) + 's';
+});
+function handleSubmit() {
+  const btn = document.querySelector('.form-submit');
+  btn.textContent = 'Enquiry Sent ✓';
+  btn.style.background = 'var(--green)';
+  btn.disabled = true;
+}
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const answer = btn.nextElementSibling;
+      const isOpen = btn.classList.contains('open');
+      document.querySelectorAll('.faq-question.open').forEach(b => {
+        b.classList.remove('open');
+        b.setAttribute('aria-expanded', 'false');
+        b.nextElementSibling.classList.remove('open');
+      });
+      if (!isOpen) {
+        btn.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        answer.classList.add('open');
+      }
+    });
+  });
+</script>
+</body>
+</html>
